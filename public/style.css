@@ -1,0 +1,94 @@
+/* Using modern CSS Nesting and Custom Properties */
+:root {
+    --glass-bg: rgba(245, 255, 250, 0.85);
+    --accent: lch(52% 60 140); /* Fresh Green */
+    --accent-hover: lch(46% 68 145);
+    --text-main: #07291f;
+    --radius: 1.25rem;
+    --shadow: 0 8px 32px 0 rgba(6, 95, 70, 0.07);
+}
+
+body {
+    font-family: 'Inter Variable', system-ui, sans-serif;
+    background: radial-gradient(circle at top left, #f8fffb, #e6f7ee);
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    margin: 0;
+}
+
+.container {
+    width: min(90%, 400px);
+    padding: 2rem;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(230, 255, 240, 0.6);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease;
+
+    &:hover {
+        transform: translateY(-4px);
+    }
+}
+
+h2 {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text-main);
+    margin-bottom: 1.5rem;
+}
+
+input {
+    width: 100%;
+    padding: 12px 16px;
+    margin: 0.75rem 0;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 0.75rem;
+    box-sizing: border-box; /* Prevents width overflow */
+    transition: all 0.2s ease;
+    background: white;
+
+    &:focus {
+        outline: none;
+        border-color: var(--accent);
+        box-shadow: 0 0 0 4px rgba(34, 139, 34, 0.12);
+    }
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 1rem;
+    background: var(--accent);
+    border: none;
+    border-radius: 0.75rem;
+    color: white;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    &:hover {
+        background: var(--accent-hover);
+        filter: brightness(1.04);
+        box-shadow: 0 6px 18px rgba(34, 139, 34, 0.18);
+    }
+
+    &:active {
+        transform: scale(0.98);
+    }
+}
+
+/* Grouped Messaging styles */
+.message, .success {
+    font-size: 0.875rem;
+    margin-top: 1rem;
+    padding: 10px;
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+.message { background: #fff5f5; color: #e53e3e; }
+.success { background: #f0fff4; color: #38a169; }
